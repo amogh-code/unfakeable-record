@@ -1,0 +1,32 @@
+{
+ "date": "2026-12-24",
+ "command": "node test/deep.mjs",
+ "letters": {
+  "tried": 20000,
+  "caught": 20000,
+  "harmless": 0,
+  "missed": 0
+ },
+ "forgeries": {
+  "tried": 20281,
+  "missed": 0
+ },
+ "owner": {
+  "tried": 5000,
+  "missed": 0,
+  "allowed": 2201
+ },
+ "honest": {
+  "tried": 10000,
+  "alarms": 0
+ },
+ "speed": {
+  "lines": 100000,
+  "ok": true,
+  "checkSeconds": 2.12,
+  "addMicroseconds": 24.7,
+  "bytesPerLine": 129,
+  "receiptBytes": 1184
+ },
+ "go": "Go and unfakeable.js agree on 886 seals, keys and proofs."
+}

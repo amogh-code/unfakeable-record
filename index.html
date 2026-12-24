@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en" class="cloth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Unfakeable Record</title>
+<meta name="description" content="A record where any edit to history shows. One script file for any website.">
+<meta property="og:title" content="Unfakeable Record">
+<meta property="og:description" content="Change history, and the stick splits. One script file for any website.">
+<meta property="og:image" content="https://amogh-code.github.io/unfakeable-record/shots/share.jpg">
+<meta name="theme-color" content="#CBB9E2">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="fonts/grenze-gotisch.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(20px,4vw,80px);padding:0 var(--side) 96px;max-width:1640px;margin-inline:auto;min-height:calc(100svh - var(--sq))}
+.hero .copy{align-self:center}
+.hero h1{font-size:clamp(80px,min(12vw,25svh),220px)}
+.hero .sub{font-size:clamp(21px,1.75vw,30px);line-height:1.22;margin-top:1em;max-width:20em;min-height:2.5em}
+.hero .act{display:flex;align-items:center;gap:26px;margin-top:1.3em}
+.facts{display:flex;gap:clamp(16px,2vw,34px);margin-top:1.5em;font-weight:600;font-size:.92em}
+.past{display:grid;grid-template-columns:minmax(0,1fr) clamp(150px,17vw,270px);align-self:center;--rows:6}
+.past ol{padding:calc(var(--sq)*.15) 0}
+.past li{display:flex;align-items:center;gap:1em;height:var(--sq);font-size:clamp(20px,1.7vw,29px);line-height:1.02}
+.past canvas{width:100%;height:calc(var(--sq)*6.3)}
+.year{font:700 clamp(46px,min(4.6vw,8svh),78px)/1 Court,serif;border:0;background:none;padding:0 .1em;min-width:2.35em;height:var(--sq);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;text-align:left;font-variant-numeric:lining-nums tabular-nums;transition:color .2s}
+.year{position:relative}
+.year::before,.year::after{content:"";position:absolute;right:-13px;border:solid transparent;border-width:0 7px 8px;border-bottom-color:currentColor;opacity:.38;top:calc(50% - 11px);transition:transform .3s var(--spring),opacity .2s}
+.year::after{top:calc(50% + 3px);rotate:180deg}
+.year:hover::before,.year:hover::after{opacity:.9;transform:translateY(-3px)}
+.year:active{cursor:grabbing}
+.year span{display:block;transform:translateY(var(--dy,0))}
+.past li:nth-child(5) .year.hint span{animation:tug 1.1s 1.1s 2}
+@keyframes tug{30%{transform:translateY(-9px)}55%{transform:translateY(5px)}75%{transform:none}}
+.past li.off .year{color:var(--broken)}
+.halves{display:grid;gap:clamp(20px,3vw,46px);padding-block:clamp(60px,8vw,120px) clamp(20px,3vw,50px)}
+.halves h2,.halves p{padding-inline:var(--side);max-width:1640px;margin-inline:auto;width:100%}
+.long{width:100%;height:clamp(200px,24vw,390px);touch-action:pan-y;cursor:grab}
+.long:active{cursor:grabbing}
+.own{display:flex;justify-content:space-between;font-weight:600;font-size:clamp(20px,2vw,32px)}
+.guess .picks{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,2vw,30px);margin-top:40px}
+.guess .picks .go{min-height:calc(var(--sq)*1.3);font-size:clamp(21px,2.4vw,40px);padding:8px 12px}
+.guess .picks .right{outline:6px solid var(--wood);outline-offset:6px}.guess .picks .wrong{opacity:.5}
+.told{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px clamp(24px,5vw,90px);align-items:center;margin-top:44px}
+.told p{font-size:1.3em;max-width:22em}.told pre{padding:26px 30px;font-size:clamp(12px,1.15vw,18px);line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;max-width:36em}
+.take h2{font-size:clamp(54px,8.6vw,150px)}.take p{font-size:1.35em;margin-top:1em;max-width:24em}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.6vw,46px);margin-top:clamp(34px,4vw,64px)}
+.steps a{display:block;text-decoration:none}
+.steps img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:0 0}
+.steps h3{margin-top:.7em}
+.know{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,100px)}
+.know h2{grid-column:1/-1}.know h3{margin-bottom:.5em}.know p{max-width:24em}
+.plug{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(26px,4vw,80px);align-items:center}
+.plug pre{padding:clamp(20px,2.6vw,40px);line-height:1.65}
+.plug .go,.end .go{margin-top:38px}
+@media (max-width:900px){
+  .hero{display:flex;flex-direction:column;gap:0;min-height:0;padding-bottom:100px}
+  .hero .copy{display:contents}
+  .hero h1{order:0;font-size:clamp(60px,min(21vw,12.6svh),170px);margin-top:4px}
+  .past{order:1;align-self:stretch;grid-template-columns:minmax(0,1fr) 31%;--sq:clamp(44px,6.7svh,76px);margin-top:10px}
+  .year{font-size:clamp(34px,min(11vw,5.2svh),64px)}.past li{font-size:clamp(17px,4.5vw,27px)}
+  .hero .sub{order:0;margin-top:.75em;min-height:2.4em;font-size:clamp(18px,4.9vw,28px)}.hero .act{order:2;margin-top:16px}.hero .facts{order:4;margin-top:1em;flex-wrap:wrap;gap:4px 20px}
+  .steps{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:80%;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--side));padding-inline:var(--side);scrollbar-width:none}
+  .steps li{scroll-snap-align:center}.steps img{aspect-ratio:3/4}
+  .told,.plug,.know{grid-template-columns:minmax(0,1fr)}.long{height:200px}
+}
+@media (max-width:900px) and (max-height:700px){.hero .act{order:0;margin-top:8px}.hero .go{min-height:50px}.hero .sub{margin-top:.5em}.hero h1{font-size:clamp(52px,min(19vw,11.5svh),170px)}}
+@media (max-width:350px){.past li{font-size:16px;gap:.95em}}
+@media (max-width:560px){.hero .go{flex:1}.guess .picks{grid-template-columns:1fr}.guess .picks .go{min-height:64px}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="name" href="./" aria-current="page">Unfakeable Record</a>
+  <nav aria-label="Pages"><a href="play.html">Playground</a><a href="test.html">Test it</a><a href="use.html">Plug it in</a></nav>
+</header>
+<main>
+<section class="hero">
+  <div class="copy">
+    <h1>Rewrite history.</h1>
+    <p class="sub" id="sub" aria-live="polite">Drag a year. A friend holds the other half of this stick.</p>
+    <div class="act"><a class="go" href="play.html" data-touch>Start</a><button class="plain" id="back" hidden>Put it back</button></div>
+    <ul class="facts"><li>3 minutes</li><li>Phone or laptop</li><li>Free, one file</li></ul>
+  </div>
+  <div class="past"><ol id="past"></ol><canvas id="stick" role="img" aria-label="A notched stick split into two halves that fit"></canvas></div>
+</section>
+
+<section class="halves dark cloth">
+  <h2>Every line cuts a notch. Then the stick is split.</h2>
+  <canvas class="long" id="long" tabindex="0" role="slider" aria-label="Pull the halves apart" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></canvas>
+  <p class="own"><span>The record stays with you.</span><span>The other half goes to a friend.</span></p>
+</section>
+
+<section class="wrap guess">
+  <h2>Your record has 74 million lines. How big is your friend’s half?</h2>
+  <div class="picks" id="picks"><button class="go">74 million codes</button><button class="go" data-right>One text message</button><button class="go">One page a year</button></div>
+  <div class="told" id="told" hidden><p>One text message. This is a real one, for <b id="count"></b> lines, from the public log of packages for the Go programming language.</p><pre class="sheet" id="real"></pre></div>
+</section>
+
+<section class="take dark cloth"><div class="wrap">
+  <h2>A record only you hold is just a promise.</h2>
+  <p>Passwords keep strangers out. This shows when the owner cheats.</p>
+</div></section>
+
+<section class="wrap">
+  <h2>Try to get away with it.</h2>
+  <ol class="steps">
+    <li><a href="play.html#1"><picture><source media="(max-width:900px)" srcset="shots/1-p.webp"><img src="shots/1.webp" alt="A trip kitty with one line changed, and the stick split at that line" loading="lazy" width="800" height="600"></picture><h3>Break in and change what you owe.</h3></a></li>
+    <li><a href="play.html#2"><picture><source media="(max-width:900px)" srcset="shots/2-p.webp"><img src="shots/2.webp" alt="The same kitty, rewritten by the person who keeps it" loading="lazy" width="800" height="600"></picture><h3>Keep the books, and rewrite them.</h3></a></li>
+    <li><a href="play.html#3"><picture><source media="(max-width:900px)" srcset="shots/3-p.webp"><img src="shots/3.webp" alt="The kitty again, now with half the stick in a friend’s hands" loading="lazy" width="800" height="600"></picture><h3>Now do it while a friend holds a half.</h3></a></li>
+  </ol>
+</section>
+
+<section class="dark cloth"><div class="wrap know">
+  <h2>We attacked it 26 ways. Ten worked.</h2>
+  <div><h3>It catches</h3><p>Changed, missing, added, swapped and backdated lines. Two people told two stories. An owner who rewrites, if a friend holds a half.</p></div>
+  <div><h3>It can’t catch</h3><p>A lie on the day it’s written. A line nobody wrote. A rewrite when nobody else holds a half.</p><p><a href="test.html" style="display:inline-block;padding:12px 0">Run all 26 yourself</a></p></div>
+</div></section>
+
+<section class="wrap plug">
+  <div><h2>One file. Any website.</h2><a class="go" href="use.html" data-touch>Plug it in</a></div>
+  <pre class="sheet" tabindex="0"><code>const record = Unfakeable.record('goa-trip');
+
+record.add({ who: 'Kabir', owes: 1200 });
+const half = record.seal();   // send this to a friend
+
+Unfakeable.check(record.save(), {
+  key: record.key, seals: [half]
+});
+// { ok: true, say: '1 line, nothing changed. …' }</code></pre>
+</section>
+
+<section class="wrap end">
+  <now-you-know>
+    <p>England’s treasury kept its accounts on split sticks from about 1100 until 1826. The cloth on its counting table gave the Exchequer its name.</p>
+    <p>In 1834 the old sticks were burned in the furnaces under the House of Lords. The fire took most of the Palace of Westminster with it.</p>
+    <p>The lender’s half was called the stock. Whoever held it was the stock holder.</p>
+  </now-you-know>
+  <a class="go" href="play.html" data-touch>Start</a>
+</section>
+</main>
+<div class="foot"></div>
+<script src="unfakeable.js"></script>
+<script type="module" src="index.js"></script>
+<script src="https://amogh-code.github.io/signature.js" defer></script>
+</body>
+</html>

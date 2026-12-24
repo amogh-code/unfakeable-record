@@ -1,0 +1,21 @@
+{
+  "name": "unfakeable-record",
+  "version": "1.0.0",
+  "description": "A record where any edit to history shows. One script file for any website.",
+  "main": "unfakeable.js",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node test/run.mjs"
+  },
+  "license": "MIT",
+  "private": true,
+  "devDependencies": {
+    "@fontsource-variable/grenze-gotisch": "^5.3.1",
+    "@fontsource/grenze": "^5.3.1",
+    "@fontsource/red-hat-mono": "^5.3.1",
+    "@noble/curves": "^2.5.2",
+    "@noble/hashes": "^2.5.1",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1"
+  }
+}

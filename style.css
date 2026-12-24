@@ -1,0 +1,71 @@
+@font-face{font-family:Court;src:url(fonts/grenze-gotisch.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Clerk;src:url(fonts/grenze-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Clerk;src:url(fonts/grenze-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Hand;src:url(fonts/red-hat-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+
+:root{
+  --cloth:#CBB9E2; --ink:#25123F; --deep:#4A2A6E; --linen:#FBF7FF; --wood:#F1D8A1; --bark:#4F2F1E; --broken:#A00F33; --fits:#14563A;
+  --sq:clamp(62px,9.6svh,92px); --side:clamp(18px,4.4vw,72px);
+  --spring:var(--amogh-spring,cubic-bezier(.34,1.56,.64,1)); --time:var(--amogh-spring-time,.64s);
+  background:var(--cloth); color:var(--ink);
+  font:400 clamp(19px,.5vw + 15px,24px)/1.35 Clerk,"Iowan Old Style",Georgia,serif; -webkit-text-size-adjust:100%;
+}
+*{box-sizing:border-box}
+body{margin:0;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2{font-family:Court,Clerk,serif;font-weight:700;letter-spacing:-.005em;text-wrap:balance}
+h1{line-height:.82}
+h2{font-size:clamp(44px,5.8vw,92px);line-height:.88}
+h3{font-size:1.25em;line-height:1.12;font-weight:600;text-wrap:balance}
+a{color:inherit;text-underline-offset:.16em;text-decoration-thickness:.06em}
+img,canvas,svg{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* the Exchequer's cloth: broad woven stripes crossing, each a hand wide */
+.cloth{--warp:rgba(92,52,140,.085);
+  background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 1px,transparent 1px 3px),linear-gradient(90deg,var(--warp) 50%,transparent 0),linear-gradient(var(--warp) 50%,transparent 0);
+  background-size:auto,calc(var(--sq)*2) calc(var(--sq)*2),calc(var(--sq)*2) calc(var(--sq)*2)}
+.dark{--warp:rgba(20,4,44,.22);background-color:var(--deep);color:var(--linen)}
+.dark :focus-visible{outline-color:var(--wood)}
+
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;height:var(--sq);padding:0 var(--side);position:relative;z-index:3}
+.bar .name{font:700 clamp(25px,1.9vw,32px)/1 Court,serif;text-decoration:none;padding:12px 0}
+.bar nav{display:flex;gap:clamp(4px,1.4vw,22px)}
+.bar nav a{position:relative;padding:12px 8px;text-decoration:none;font-weight:600;white-space:nowrap}
+.bar nav a::before{content:"";position:absolute;left:8px;top:2px;width:30px;height:9px;background:linear-gradient(90deg,var(--bark) 4px,transparent 0 9px,var(--bark) 0 12px,transparent 0 19px,var(--bark) 0 25px,transparent 0);transform:scaleY(0);transform-origin:0 0;transition:transform .3s var(--spring)}
+.bar nav a:hover::before,.bar nav a[aria-current]::before{transform:none}
+
+/* a button is a cut length of hazel, bark along both edges */
+.go,.cut{display:inline-flex;align-items:center;justify-content:center;gap:.4em;border:solid var(--bark);border-width:5px 0;border-radius:2px;text-decoration:none;font-weight:600;line-height:1.05;color:var(--ink);
+  background:repeating-linear-gradient(91deg,rgba(140,88,36,.13) 0 1px,transparent 1px 7px,rgba(255,250,230,.35) 7px 8px,transparent 8px 17px),linear-gradient(#E7C688,#F6E1B1 45%,#E9CB90);
+  box-shadow:3px 5px 0 rgba(44,22,66,.25);transition:transform .25s var(--spring),box-shadow .2s}
+.go{min-height:64px;padding:10px 38px;font-size:1.3em}
+.cut{min-height:48px;padding:6px 18px;border-width:4px 0}
+.go:hover,.cut:hover{transform:translateY(-2px);box-shadow:4px 8px 0 rgba(44,22,66,.22)}
+.go:active,.cut:active{transform:translate(2px,3px);box-shadow:1px 1px 0 rgba(44,22,66,.3)}
+.go:disabled,.cut:disabled{opacity:.5;cursor:default;transform:none;box-shadow:none}
+.plain{border:0;background:none;padding:10px 2px;min-height:48px;text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:.06em;font-weight:600}
+
+.wrap{padding:clamp(60px,9vw,140px) var(--side);max-width:1560px;margin-inline:auto}
+code{overflow-wrap:anywhere}
+code,pre,.hand{font-family:Hand,ui-monospace,monospace;font-size:.78em}
+pre{margin:0;white-space:pre;overflow-x:auto;tab-size:2}
+.sheet{background:var(--linen);color:var(--ink)}
+.no{color:var(--broken)}.yes{color:var(--fits)}
+details summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:48px}
+now-you-know{max-width:30em;font-size:1.2em}
+now-you-know h2{margin-bottom:.35em}
+.foot{height:110px}
+
+@media (max-width:760px){
+  .bar{height:auto;flex-wrap:wrap;gap:0;padding-top:4px}
+  .bar .name{width:100%;padding:13px 0 8px}
+  .bar nav{width:100%;justify-content:space-between}
+  .bar nav a{padding:13px 0}.bar nav a::before{left:0}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01s!important;animation-duration:.01s!important}}

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" class="cloth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Playground, Unfakeable Record</title>
+<meta name="description" content="Change a shared trip kitty and try to get away with it. Then keep a record of your own.">
+<meta name="theme-color" content="#CBB9E2">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<style>
+:root{--rowh:clamp(48px,7svh,64px)}
+.game{display:grid;grid-template-columns:minmax(0,1.25fr) clamp(170px,17vw,260px) minmax(0,1fr);gap:0 clamp(18px,2.6vw,46px);padding:0 var(--side) 100px;max-width:1640px;margin-inline:auto;align-items:start;grid-template-rows:auto auto 1fr}
+.top{grid-column:1/-1;display:flex;align-items:end;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;margin-bottom:clamp(14px,2.4svh,30px)}
+.top h1{font-size:clamp(50px,min(6vw,11svh),104px)}
+.rounds{display:flex;gap:10px}
+.rounds button{min-height:52px;padding:8px 16px;border:0;background:rgba(251,247,255,.4);font-weight:600;transition:background .2s}
+.rounds button[aria-pressed=true]{background:var(--ink);color:var(--linen)}
+.kitty li{display:grid;grid-template-columns:1.5em minmax(0,1fr) auto;align-items:center;gap:12px;height:var(--rowh);padding:0 8px 0 14px;border-left:6px solid transparent;cursor:pointer}
+.kitty li.on{background:rgba(251,247,255,.62);border-color:var(--ink)}
+.kitty .n{opacity:.62;font-variant-numeric:tabular-nums}
+.kitty .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kitty li.off .t,.kitty li.off input{color:var(--broken)}
+.money{display:flex;align-items:center;font:700 clamp(26px,2.3vw,36px)/1 Court,serif}
+.money input{min-width:1.7em;height:44px;border:0;background:none;text-align:right;touch-action:none;font-variant-numeric:lining-nums tabular-nums;cursor:ns-resize;padding:0 4px}
+.kitty{padding:calc(var(--rowh)*.15) 0}
+.side{grid-column:3;grid-row:2/4}
+.tool{grid-column:1;grid-row:3;display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px}
+#stick{width:100%;height:calc(var(--rowh)*8.3)}
+.whose{display:flex;justify-content:space-between;font-weight:600;line-height:1.05;font-size:.9em;margin-top:6px;gap:8px}.whose span:last-child{text-align:right;transition:opacity .3s}
+.side h2{font-size:clamp(40px,3.9vw,66px)}
+.side p{margin-top:.8em;font-size:1.08em;max-width:22em}
+.side .go{margin-top:26px}
+.side #out{min-height:5.4em}
+.own{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(40px,6vw,110px);align-items:start}
+.own>*{min-width:0}
+.own .h{font-size:clamp(46px,5.4vw,88px)}
+.write{display:flex;gap:12px;margin-top:30px}
+.field{width:100%;min-height:56px;border:0;border-radius:2px;background:var(--linen);color:var(--ink);padding:10px 16px}
+.book{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:18px;margin-top:22px}
+.book li{display:flex;align-items:center;justify-content:space-between;gap:10px;height:56px}
+.book li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.book li.blank span{opacity:.6;font-style:normal}
+.book canvas{width:100%}
+.acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
+.own p.small{font-size:.92em;margin-top:18px;max-width:34em}
+.check label{display:block;font-weight:600;margin:24px 0 8px}
+.check textarea{min-height:150px;resize:vertical;font-family:Hand,monospace;font-size:14px;line-height:1.5}
+.check .drop{display:flex;align-items:center;justify-content:center;min-height:110px;border:3px dashed var(--wood);cursor:pointer;text-align:center;padding:14px;margin:0!important}
+.drop.over{background:rgba(241,216,161,.2)}
+.drop:focus-within{outline:3px solid var(--wood);outline-offset:3px}
+.verdict{font-size:1.2em;margin-top:22px;min-height:4em}.verdict b{display:block;font:700 1.9em/1 Court,serif;margin-bottom:.25em}
+@media (max-width:1000px){
+  .game{grid-template-columns:minmax(0,1fr) 27%;gap:0 10px;padding-bottom:70px}
+  .top{margin-bottom:8px}.top h1{font-size:clamp(46px,13vw,96px);width:100%}.rounds{width:100%}.rounds button{flex:1;padding:6px 4px;line-height:1.05;font-size:.92em}
+  .side{display:contents}.side #out{grid-column:1/-1;order:-1;min-height:6.6em;margin-bottom:6px}.tool{grid-column:1/-1;grid-row:auto}.top{order:-2}.side p{margin-top:.4em;font-size:1em;line-height:1.2}
+  .side .go{grid-column:1/-1;margin-top:10px;order:1}.side .plain{grid-column:1/-1;order:1}.tool{order:2;margin-top:18px}
+  .side h2{font-size:clamp(38px,10vw,64px)}
+  .kitty li{grid-template-columns:minmax(0,1fr) auto;padding:0 2px 0 8px;gap:4px;border-left-width:4px}.kitty .n{display:none}
+  .kitty .t{white-space:normal;line-height:1.02;font-size:clamp(17px,4.4vw,24px)}.money{font-size:clamp(23px,6.2vw,34px)}
+  .own{grid-template-columns:minmax(0,1fr)}
+  }
+@media (max-width:560px){.tool{gap:8px;flex-wrap:nowrap}.tool .cut{padding:6px 10px;font-size:16px;white-space:nowrap}.tool .plain{font-size:16px;line-height:1}}
+@media (max-width:420px){.book{grid-template-columns:minmax(0,1fr) 84px}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="name" href="./">Unfakeable Record</a>
+  <nav aria-label="Pages"><a href="play.html" aria-current="page">Playground</a><a href="test.html">Test it</a><a href="use.html">Plug it in</a></nav>
+</header>
+<main>
+<section class="game" aria-label="The Goa trip kitty">
+  <div class="top"><h1>Get away with it.</h1><div class="rounds" id="rounds"><button disabled aria-pressed="true">1. Thief</button><button disabled>2. Owner</button><button disabled>3. Owner, watched</button></div></div>
+  <div><ol class="kitty" id="kitty"></ol></div>
+  <div><canvas id="stick" role="img" aria-label="The record’s half of the stick"></canvas><p class="whose"><span>Record</span><span id="whose"></span></p></div>
+  <div class="tool" id="tool"><button class="cut" data-do="out" disabled>Take it out</button><button class="cut" data-do="in" disabled>Slip one in</button><button class="cut" data-do="up" disabled>Move it up</button><button class="plain" data-do="undo" hidden>Put it all back</button></div>
+  <div class="side"><div id="out" aria-live="polite"><h2 id="head"></h2><p id="say"></p><p id="why"></p></div><button class="go" id="hand" disabled>Hand it in</button> <button class="plain" id="next" hidden></button></div>
+</section>
+
+<section class="dark cloth" id="own"><div class="wrap own">
+  <div>
+    <h2 class="h">Now keep your own.</h2>
+    <form class="write" id="write"><label class="sr" for="line">A line to add</label><input class="field" id="line" maxlength="300" autocomplete="off" placeholder="Lent Kabir the blue bike"><button class="cut">Add</button></form>
+    <div class="book" id="book" hidden><ol id="lines"></ol><canvas id="mine" role="img" aria-label="Your record as a notched stick"></canvas></div>
+    <div class="acts"><button class="cut" id="copy" disabled>Copy your friend’s half</button><button class="cut" id="save" disabled>Download the record</button><button class="plain" id="wipe" hidden>Start over</button></div>
+    <p class="small" id="note">It stays in this browser. Nothing is sent anywhere.</p>
+  </div>
+  <div class="check">
+    <h2 class="h">Check one.</h2>
+    <label class="drop" id="drop" style="margin-top:30px!important"><input type="file" id="file" class="sr" accept=".json,application/json"><span id="picked">Drop the record here, or choose the file</span></label>
+    <label for="half">The half you were given</label>
+    <textarea class="field" id="half" spellcheck="false" placeholder="Paste your friend’s message"></textarea>
+    <div class="acts"><button class="cut" id="look" disabled>Check it</button></div>
+    <p class="verdict" id="verdict" aria-live="polite"></p>
+  </div>
+</div></section>
+
+<section class="wrap">
+  <now-you-know>
+    <p>Changing one line changes every code after it. That’s why the stick splits from the edit all the way down.</p>
+    <p>The secret key doesn’t stop its owner from cheating. Only somebody else’s copy of the last code does.</p>
+    <p>Your browser already leans on records like this. Chrome and Safari reject a website’s certificate if it isn’t in a public log.</p>
+  </now-you-know>
+</section>
+</main>
+<div class="foot"></div>
+<script src="unfakeable.js"></script>
+<script type="module" src="play.js"></script>
+<script src="https://amogh-code.github.io/signature.js" defer></script>
+</body>
+</html>

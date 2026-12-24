@@ -1,0 +1,55 @@
+{
+  "title": "Unfakeable Record",
+  "words": "Tamper evidence",
+  "line": "A shared record where any edit shows. Change one line and try to get away with it.",
+  "section": "tools",
+  "wow": 2,
+  "play": "play.html",
+  "superpower": true,
+  "file": "unfakeable.js",
+  "what": [
+    "One script file that keeps a list of facts so that any later edit shows, even one made by the owner.",
+    "It is for anyone who builds something where people share a record: money between friends, repairs, decisions, results.",
+    "It comes with its own attackers: 26 real attacks run in your browser. Sixteen are caught, and the ten that work are shown too."
+  ],
+  "pictures": [
+    { "src": "shots/start.jpg", "say": "Drag a year, split the stick" },
+    { "src": "shots/thief.jpg", "say": "Break in, get caught" },
+    { "src": "shots/watched.jpg", "say": "A friend holds half" },
+    { "src": "shots/caught.jpg", "say": "26 attacks, run live" },
+    { "src": "shots/golog.jpg", "say": "Checked on a real log" }
+  ],
+  "use": [
+    "Drag a year on the first page and watch the two halves of the stick stop fitting.",
+    "Play three rounds: a thief, the owner, and the owner with a friend watching.",
+    "Keep a record of your own, send a friend their half, and check it later."
+  ],
+  "built": [
+    "Every line gets a code made from its words, its time and a random number. The codes are joined in pairs, up to one code at the top that stands for all of them. The owner signs that one.",
+    "A friend keeps the signed code, about 160 characters. If the owner rewrites anything, the new top code can't match the one the friend holds, and the owner's own signature is on both.",
+    "The notches on the sticks are cut from those real codes. Change line 3 and every code from there down is new, so the halves really stop fitting at that place.",
+    "The cryptography is not homemade. SHA-256 and Ed25519 come from open libraries that have been audited, and the seals use the format that Go's public package log uses.",
+    "The hard part was saying where the change is without being fooled. Our own tests found that an owner could point the blame at the wrong line, and that is closed."
+  ],
+  "stack": [
+    { "name": "noble-curves and noble-hashes", "why": "the signatures and the codes" },
+    { "name": "JavaScript", "why": "the record, the proofs and the pages, with no framework" },
+    { "name": "Canvas", "why": "draws the split sticks from the real codes" },
+    { "name": "Go", "why": "its own log library checks our seals and proofs in the tests" }
+  ],
+  "research": [
+    { "text": "A tree of codes lets one short code stand for a whole log, with small proofs for one line. This is the base of the file.", "source": "Laurie, Langley and Kasper, Certificate Transparency, RFC 6962, 2013", "url": "https://www.rfc-editor.org/rfc/rfc6962" },
+    { "text": "People who remember the last top code can catch a log that changes its past. That is the friend's half.", "source": "Russ Cox, Transparent Logs for Skeptical Clients, 2019", "url": "https://research.swtch.com/tlog" },
+    { "text": "A shared format for signed seals and for witnesses, so other tools can read ours.", "source": "C2SP, Transparency Log Checkpoints and Cosignatures", "url": "https://github.com/C2SP/C2SP/blob/main/tlog-checkpoint.md" },
+    { "text": "One agreed way to write JSON, so data that a database has reordered does not look edited.", "source": "Rundgren, Jordan and Erdtman, JSON Canonicalization Scheme, RFC 8785, 2020", "url": "https://www.rfc-editor.org/rfc/rfc8785" },
+    { "text": "Lender and borrower each kept half of a notched stick, and a changed half no longer matched. The whole look comes from there.", "source": "Wikipedia, Tally stick", "url": "https://en.wikipedia.org/wiki/Tally_stick" }
+  ],
+  "limits": [
+    "It proves that nobody changed a line later. It can't tell whether the line was true.",
+    "If nobody else holds a seal, the owner can rewrite everything.",
+    "Dates come from the owner's own clock.",
+    "Only one place should add lines. Two at once look like a cheat.",
+    "No security expert has reviewed the file as a whole.",
+    "Tested in Chrome at laptop and phone sizes, and in Node. Not yet on real phones, Safari or Firefox."
+  ]
+}
